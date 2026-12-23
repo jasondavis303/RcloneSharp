@@ -23,8 +23,12 @@ public class RefreshRequest : BaseRequest, ICustomRequestSerialization
         if (!string.IsNullOrWhiteSpace(FS))
             ret.Add("fs", FS);
 
-        for (int i = 0; i < Directories.Count; i++)
-            ret.Add($"dir{i}", Directories[i]);
+        if(Directories.Count > 0)
+        {
+            ret.Add("dir", Directories[0]);
+            for (int i = 1; i < Directories.Count; i++)
+                ret.Add($"dir{i + 1}", Directories[i]);
+        }
 
         AddBaseRequestData(ret);
 
