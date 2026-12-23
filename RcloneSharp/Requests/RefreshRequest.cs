@@ -15,19 +15,23 @@ public class RefreshRequest : BaseRequest, ICustomRequestSerialization
 
     public JsonObject GetJsonObject()
     {
-        JsonObject? ret = new()
-        {
-            { "recursive", Recursive }
-        };
+        JsonObject? ret = new();
+
+        if (Recursive)
+            ret.Add("recursive", Recursive);
 
         if (!string.IsNullOrWhiteSpace(FS))
             ret.Add("fs", FS);
 
-        if(Directories.Count > 0)
+        int idx = 0;
+        foreach(var dir in Directories)
         {
-            ret.Add("dir", Directories[0]);
-            for (int i = 1; i < Directories.Count; i++)
-                ret.Add($"dir{i + 1}", Directories[i]);
+            if (string.IsNullOrWhiteSpace(dir))
+                continue;
+
+            idx++;
+            string key = idx == 1 ? "dir" : $"dir{idx}";
+            ret.Add(key, dir);
         }
 
         AddBaseRequestData(ret);
